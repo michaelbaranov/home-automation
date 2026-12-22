@@ -9,6 +9,9 @@ services:
     restart: unless-stopped
     stop_grace_period: 60s
     network_mode: host
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
     # userns_mode: "host"   # uncomment if you add a USB Zigbee/Z-Wave stick
     #                       # and need privileged: true; also add the device:
     # devices:
