@@ -11,7 +11,7 @@ services:
     network_mode: host
     privileged: true          # required for Bluetooth HCI socket access
     userns_mode: "host"     # required for DBus EXTERNAL auth and raw socket caps
-    # devices:
-    #   - /dev/ttyUSB0:/dev/ttyUSB0
+    devices:
+      - /dev/ttyUSB0:/dev/ttyUSB0   # Sonoff Zigbee Dongle-E
     environment:
       TZ: Europe/Kyiv
