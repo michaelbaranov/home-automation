@@ -9,16 +9,9 @@ services:
     restart: unless-stopped
     stop_grace_period: 60s
     network_mode: host
-    cap_add:
-      - NET_ADMIN
-      - NET_RAW
+    privileged: true          # required for Bluetooth HCI socket access
     userns_mode: "host"     # required for DBus EXTERNAL auth and raw socket caps
     # devices:
     #   - /dev/ttyUSB0:/dev/ttyUSB0
     environment:
       TZ: Europe/Kyiv
-    develop:
-      watch:
-        - path: ./config
-          target: /config
-          action: sync+restart
