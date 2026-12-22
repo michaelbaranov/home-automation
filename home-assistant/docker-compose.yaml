@@ -18,3 +18,8 @@ services:
     #   - /dev/ttyUSB0:/dev/ttyUSB0
     environment:
       TZ: Europe/Kyiv
+    develop:
+      watch:
+        - path: ./config
+          target: /config
+          action: sync+restart
