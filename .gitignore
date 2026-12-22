@@ -1,0 +1,27 @@
+# Secrets and credentials
+secrets/
+*.pem
+*.key
+*.env
+.env*
+*.secret
+docker-compose.override.yaml   # local overrides (ports, bind-mounts, env vars)
+
+# Runtime data of services
+home-assistant/config/*
+!home-assistant/config/.gitkeep
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/*.log
+
+# Media and downloads
+downloads/
+media/
+archive/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

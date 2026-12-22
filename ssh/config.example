@@ -1,0 +1,11 @@
+# Append to ~/.ssh/config on the laptop, then edit the values.
+# Usage: ssh homeserver
+
+Host homeserver
+    HostName YOUR_SERVER_IP          # e.g. 192.168.1.x or homeserver.local
+    User YOUR_USERNAME               # login user on the mini PC
+    IdentityFile ~/.ssh/homeserver_ed25519
+    IdentitiesOnly yes
+    ServerAliveInterval 60
+    # Forward a local port to the Home Assistant UI if you prefer not to use the LAN address:
+    # LocalForward 8123 localhost:8123
