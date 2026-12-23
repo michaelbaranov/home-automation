@@ -6,6 +6,7 @@ services:
     container_name: mosquitto
     image: eclipse-mosquitto:2.0
     restart: unless-stopped
+    userns_mode: "host"
     ports:
       - "1883:1883"
     volumes:
@@ -19,6 +20,7 @@ services:
     container_name: zigbee2mqtt
     image: koenkk/zigbee2mqtt:latest
     restart: unless-stopped
+    userns_mode: "host"
     depends_on:
       - mosquitto
     volumes:
