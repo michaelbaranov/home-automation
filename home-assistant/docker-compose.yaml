@@ -1,26 +1,21 @@
-networks:
-  iot:
-
 services:
   mosquitto:
     container_name: mosquitto
     image: eclipse-mosquitto:2.0
     restart: unless-stopped
     userns_mode: "host"
-    ports:
-      - "1883:1883"
+    network_mode: host
     volumes:
       - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
       - ./mosquitto/data:/mosquitto/data
       - ./mosquitto/log:/mosquitto/log
-    networks:
-      - iot
 
   zigbee2mqtt:
     container_name: zigbee2mqtt
     image: koenkk/zigbee2mqtt:latest
     restart: unless-stopped
     userns_mode: "host"
+    network_mode: host
     depends_on:
       - mosquitto
     volumes:
@@ -28,8 +23,6 @@ services:
       - /run/udev:/run/udev:ro
     devices:
       - /dev/ttyUSB0:/dev/ttyUSB0
-    networks:
-      - iot
     environment:
       TZ: Europe/Kyiv
 
