@@ -1,4 +1,36 @@
+networks:
+  iot:
+
 services:
+  mosquitto:
+    container_name: mosquitto
+    image: eclipse-mosquitto:2.0
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+    networks:
+      - iot
+
+  zigbee2mqtt:
+    container_name: zigbee2mqtt
+    image: koenkk/zigbee2mqtt:latest
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+    volumes:
+      - ./zigbee2mqtt/data:/app/data
+      - /run/udev:/run/udev:ro
+    devices:
+      - /dev/ttyUSB0:/dev/ttyUSB0
+    networks:
+      - iot
+    environment:
+      TZ: Europe/Kyiv
+
   homeassistant:
     container_name: homeassistant
     image: "ghcr.io/home-assistant/home-assistant:2026.12"
@@ -11,7 +43,5 @@ services:
     network_mode: host
     privileged: true          # required for Bluetooth HCI socket access
     userns_mode: "host"     # required for DBus EXTERNAL auth and raw socket caps
-    devices:
-      - /dev/ttyUSB0:/dev/ttyUSB0   # Sonoff Zigbee Dongle-E
     environment:
       TZ: Europe/Kyiv
