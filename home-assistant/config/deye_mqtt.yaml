@@ -1,0 +1,243 @@
+sensor:
+  - name: "Battery SOC"
+    unique_id: deye_6k_battery_soc
+    state_topic: "deye/deye-6k/battery/soc"
+    availability_topic: "deye/deye-6k/status"
+    unit_of_measurement: "%"
+    device_class: battery
+    state_class: measurement
+    device:
+      identifiers: ["deye_6k"]
+      name: "Deye SUN-6K"
+      model: "SUN-6K-SG06LP1-EU-BM2"
+      manufacturer: "Deye"
+
+  - name: "Battery Voltage"
+    unique_id: deye_6k_battery_voltage
+    state_topic: "deye/deye-6k/battery/voltage"
+    availability_topic: "deye/deye-6k/status"
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    device:
+      identifiers: ["deye_6k"]
+
+  - name: "Battery Power"
+    unique_id: deye_6k_battery_power
+    state_topic: "deye/deye-6k/battery/power"
+    availability_topic: "deye/deye-6k/status"
+    unit_of_measurement: "W"
+    device_class: power
+    state_class: measurement
+    device:
+      identifiers: ["deye_6k"]
+
+  - name: "Battery Current"
+    unique_id: deye_6k_battery_current
+    state_topic: "deye/deye-6k/battery/current"
+    availability_topic: "deye/deye-6k/status"
+    unit_of_measurement: "A"
+    device_class: current
+    state_class: measurement
+    device:
+      identifiers: ["deye_6k"]
+
+  - name: "Battery Temperature"
+    unique_id: deye_6k_battery_temperature
+    state_topic: "deye/deye-6k/battery/temperature"
+    availability_topic: "deye/deye-6k/status"
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    device:
+      identifiers: ["deye_6k"]
+
+  - name: "Battery Daily Charge"
+    unique_id: deye_6k_battery_daily_charge
+    state_topic: "deye/deye-6k/battery/daily_charge"
+    availability_topic: "deye/deye-6k/status"
+    unit_of_measurement: "kWh"
+    device_class: energy
+    state_class: total_increasing
+    device:
+      identifiers: ["deye_6k"]
+
+  - name: "Battery Daily Discharge"
+    unique_id: deye_6k_battery_daily_discharge
+    state_topic: "deye/deye-6k/battery/daily_discharge"
+    availability_topic: "deye/deye-6k/status"
+    unit_of_measurement: "kWh"
+    device_class: energy
+    state_class: total_increasing
+    device:
+      identifiers: ["deye_6k"]
+
+  - name: "Battery Total Charge"
+    unique_id: deye_6k_battery_total_charge
+    state_topic: "deye/deye-6k/battery/total_charge"
+    availability_topic: "deye/deye-6k/status"
+    unit_of_measurement: "kWh"
+    device_class: energy
+    state_class: total_increasing
+    device:
+      identifiers: ["deye_6k"]
+
+  - name: "Battery Total Discharge"
+    unique_id: deye_6k_battery_total_discharge
+    state_topic: "deye/deye-6k/battery/total_discharge"
+    availability_topic: "deye/deye-6k/status"
+    unit_of_measurement: "kWh"
+    device_class: energy
+    state_class: total_increasing
+    device:
+      identifiers: ["deye_6k"]
+
+  - name: "PV1 Power"
+    unique_id: deye_6k_pv1_power
+    state_topic: "deye/deye-6k/dc/pv1/power"
+    availability_topic: "deye/deye-6k/status"
+    unit_of_measurement: "W"
+    device_class: power
+    state_class: measurement
+    device:
+      identifiers: ["deye_6k"]
+
+  - name: "PV2 Power"
+    unique_id: deye_6k_pv2_power
+    state_topic: "deye/deye-6k/dc/pv2/power"
+    availability_topic: "deye/deye-6k/status"
+    unit_of_measurement: "W"
+    device_class: power
+    state_class: measurement
+    device:
+      identifiers: ["deye_6k"]
+
+  - name: "PV1 Voltage"
+    unique_id: deye_6k_pv1_voltage
+    state_topic: "deye/deye-6k/dc/pv1/voltage"
+    availability_topic: "deye/deye-6k/status"
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    device:
+      identifiers: ["deye_6k"]
+
+  - name: "PV2 Voltage"
+    unique_id: deye_6k_pv2_voltage
+    state_topic: "deye/deye-6k/dc/pv2/voltage"
+    availability_topic: "deye/deye-6k/status"
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    device:
+      identifiers: ["deye_6k"]
+
+  - name: "Grid Power"
+    unique_id: deye_6k_grid_power
+    state_topic: "deye/deye-6k/ac/total_grid_power"
+    availability_topic: "deye/deye-6k/status"
+    unit_of_measurement: "W"
+    device_class: power
+    state_class: measurement
+    device:
+      identifiers: ["deye_6k"]
+
+  - name: "Inverter Total Power"
+    unique_id: deye_6k_total_power
+    state_topic: "deye/deye-6k/ac/total_power"
+    availability_topic: "deye/deye-6k/status"
+    unit_of_measurement: "W"
+    device_class: power
+    state_class: measurement
+    device:
+      identifiers: ["deye_6k"]
+
+  - name: "Grid Voltage"
+    unique_id: deye_6k_grid_voltage
+    state_topic: "deye/deye-6k/ac/l1/voltage"
+    availability_topic: "deye/deye-6k/status"
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    device:
+      identifiers: ["deye_6k"]
+
+  - name: "Grid Frequency"
+    unique_id: deye_6k_grid_frequency
+    state_topic: "deye/deye-6k/ac/frequency"
+    availability_topic: "deye/deye-6k/status"
+    unit_of_measurement: "Hz"
+    device_class: frequency
+    state_class: measurement
+    device:
+      identifiers: ["deye_6k"]
+
+  - name: "Inverter Temperature"
+    unique_id: deye_6k_ac_temperature
+    state_topic: "deye/deye-6k/ac/temperature"
+    availability_topic: "deye/deye-6k/status"
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    device:
+      identifiers: ["deye_6k"]
+
+  - name: "Daily Energy Bought"
+    unique_id: deye_6k_daily_energy_bought
+    state_topic: "deye/deye-6k/ac/daily_energy_bought"
+    availability_topic: "deye/deye-6k/status"
+    unit_of_measurement: "kWh"
+    device_class: energy
+    state_class: total_increasing
+    device:
+      identifiers: ["deye_6k"]
+
+  - name: "Daily Energy Sold"
+    unique_id: deye_6k_daily_energy_sold
+    state_topic: "deye/deye-6k/ac/daily_energy_sold"
+    availability_topic: "deye/deye-6k/status"
+    unit_of_measurement: "kWh"
+    device_class: energy
+    state_class: total_increasing
+    device:
+      identifiers: ["deye_6k"]
+
+  - name: "Total Energy Bought"
+    unique_id: deye_6k_total_energy_bought
+    state_topic: "deye/deye-6k/ac/total_energy_bought"
+    availability_topic: "deye/deye-6k/status"
+    unit_of_measurement: "kWh"
+    device_class: energy
+    state_class: total_increasing
+    device:
+      identifiers: ["deye_6k"]
+
+  - name: "Total Energy Sold"
+    unique_id: deye_6k_total_energy_sold
+    state_topic: "deye/deye-6k/ac/total_energy_sold"
+    availability_topic: "deye/deye-6k/status"
+    unit_of_measurement: "kWh"
+    device_class: energy
+    state_class: total_increasing
+    device:
+      identifiers: ["deye_6k"]
+
+  - name: "Daily PV Energy"
+    unique_id: deye_6k_day_energy
+    state_topic: "deye/deye-6k/day_energy"
+    availability_topic: "deye/deye-6k/status"
+    unit_of_measurement: "kWh"
+    device_class: energy
+    state_class: total_increasing
+    device:
+      identifiers: ["deye_6k"]
+
+  - name: "Total PV Energy"
+    unique_id: deye_6k_total_energy
+    state_topic: "deye/deye-6k/total_energy"
+    availability_topic: "deye/deye-6k/status"
+    unit_of_measurement: "kWh"
+    device_class: energy
+    state_class: total_increasing
+    device:
+      identifiers: ["deye_6k"]
