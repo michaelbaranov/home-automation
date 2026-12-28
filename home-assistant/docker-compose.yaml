@@ -30,6 +30,7 @@ services:
     container_name: deye-inverter-mqtt
     image: ghcr.io/kbialek/deye-inverter-mqtt:latest
     restart: unless-stopped
+    userns_mode: "host"
     network_mode: host
     env_file: ./deye/config.env
     depends_on:
