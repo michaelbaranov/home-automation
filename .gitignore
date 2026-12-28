@@ -10,6 +10,11 @@ docker-compose.override.yaml   # local overrides (ports, bind-mounts, env vars)
 # Runtime data of services
 home-assistant/config/*
 !home-assistant/config/.gitkeep
+!home-assistant/config/configuration.yaml
+!home-assistant/config/automations.yaml
+!home-assistant/config/scripts.yaml
+!home-assistant/config/scenes.yaml
+!home-assistant/config/deye_mqtt.yaml
 **/*.db
 **/*.db-shm
 **/*.db-wal
