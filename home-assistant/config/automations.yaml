@@ -1,0 +1,46 @@
+- id: grid_outage_heaters_off
+  alias: "Grid Outage — Turn off heaters"
+  description: >
+    Immediately turns off all heaters when grid power is lost so the battery
+    isn't drained by high-draw loads.
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.grid_voltage
+      below: 10
+  action:
+    - service: homeassistant.turn_off
+      target:
+        entity_id:
+          - switch.bathroom_floor
+          - switch.mudroom_floor
+          - switch.wall_heather
+  mode: single
+
+- id: grid_restored_battery_full_heaters_on
+  alias: "Grid Restored & Battery Full — Turn on heaters"
+  description: >
+    Re-enables heaters only when both conditions are true: grid is back (voltage
+    above 100 V) AND battery is fully charged (100%). Triggers on either event
+    so it fires whether the grid returns first or the battery tops up first.
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.grid_voltage
+      above: 100
+    - platform: numeric_state
+      entity_id: sensor.battery_soc
+      above: 99
+  condition:
+    - condition: numeric_state
+      entity_id: sensor.grid_voltage
+      above: 100
+    - condition: numeric_state
+      entity_id: sensor.battery_soc
+      above: 99
+  action:
+    - service: homeassistant.turn_on
+      target:
+        entity_id:
+          - switch.bathroom_floor
+          - switch.mudroom_floor
+          - switch.wall_heather
+  mode: single
