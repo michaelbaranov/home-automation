@@ -11,13 +11,16 @@ template:
         unique_id: deye_6k_battery_runtime
         unit_of_measurement: "h"
         state_class: measurement
-        # Usable capacity: 5.12 kWh (one module). Update if capacity changes.
+        # Usable capacity: 5.12 kWh (one module). Cutoff at 15% SOC.
+        # Update capacity_kwh if battery changes.
         state: >
-          {% set soc  = states('sensor.deye_sun_6k_battery_soc') | float(0) %}
-          {% set load = states('sensor.deye_sun_6k_inverter_total_power') | float(0) %}
+          {% set soc      = states('sensor.deye_sun_6k_battery_soc') | float(0) %}
+          {% set load     = states('sensor.deye_sun_6k_inverter_total_power') | float(0) %}
           {% set capacity_kwh = 5.12 %}
+          {% set cutoff   = 15 %}
+          {% set usable   = [soc - cutoff, 0] | max %}
           {% if load > 50 %}
-            {{ ((soc / 100.0) * capacity_kwh / (load / 1000.0)) | round(2) }}
+            {{ (usable / 100.0 * capacity_kwh / (load / 1000.0)) | round(2) }}
           {% else %}
             0
           {% endif %}

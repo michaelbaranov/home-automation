@@ -3,7 +3,6 @@
 default_config:
 
 lovelace:
-  mode: storage
   dashboards:
     inverter-dashboard:
       mode: yaml
