@@ -6,7 +6,7 @@ automation:
       isn't drained by high-draw loads.
     trigger:
       - platform: numeric_state
-        entity_id: sensor.grid_voltage
+        entity_id: sensor.deye_sun_6k_grid_voltage
         below: 10
     action:
       - service: homeassistant.turn_off
@@ -25,17 +25,17 @@ automation:
       so it fires whether the grid returns first or the battery tops up first.
     trigger:
       - platform: numeric_state
-        entity_id: sensor.grid_voltage
+        entity_id: sensor.deye_sun_6k_grid_voltage
         above: 100
       - platform: numeric_state
-        entity_id: sensor.battery_soc
+        entity_id: sensor.deye_sun_6k_battery_soc
         above: 99
     condition:
       - condition: numeric_state
-        entity_id: sensor.grid_voltage
+        entity_id: sensor.deye_sun_6k_grid_voltage
         above: 100
       - condition: numeric_state
-        entity_id: sensor.battery_soc
+        entity_id: sensor.deye_sun_6k_battery_soc
         above: 99
     action:
       - service: homeassistant.turn_on
