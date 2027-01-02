@@ -35,16 +35,16 @@ views:
             icon: mdi:home-lightning-bolt
 
       # ── Power flow ───────────────────────────────────────────────────
-      - type: custom:power-flow-card-plus
-        # requires HACS: power-flow-card-plus
+      - type: glance
+        title: Power Flow
+        show_state: true
         entities:
-          grid:
-            entity: sensor.deye_sun_6k_grid_power
-          battery:
-            entity: sensor.deye_sun_6k_battery_power
-            state_of_charge: sensor.deye_sun_6k_battery_soc
-          home:
-            entity: sensor.deye_sun_6k_inverter_total_power
+          - entity: sensor.deye_sun_6k_grid_power
+            name: Grid
+          - entity: sensor.deye_sun_6k_battery_power
+            name: Battery
+          - entity: sensor.deye_sun_6k_inverter_total_power
+            name: Load
 
       # ── Battery runtime ──────────────────────────────────────────────
       - type: horizontal-stack
