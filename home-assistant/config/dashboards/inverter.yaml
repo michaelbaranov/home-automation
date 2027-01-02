@@ -1,11 +1,11 @@
 title: Inverter
 path: inverter
-icon: mdi:solar-power-variant
+icon: mdi:home-battery
 
 views:
   - title: Deye SUN-6K
     path: deye
-    icon: mdi:solar-panel
+    icon: mdi:home-battery
     cards:
 
       # ── Status row ──────────────────────────────────────────────────
@@ -30,26 +30,16 @@ views:
               red: 0
 
           - type: entity
-            entity: sensor.pv1_power
-            name: PV1
-            icon: mdi:solar-panel
-
-          - type: entity
-            entity: sensor.pv2_power
-            name: PV2
-            icon: mdi:solar-panel
+            entity: sensor.inverter_total_power
+            name: Load
+            icon: mdi:home-lightning-bolt
 
       # ── Power flow ───────────────────────────────────────────────────
       - type: custom:power-flow-card-plus
         # requires HACS: power-flow-card-plus
-        # fallback: use the entities card below if not installed
         entities:
           grid:
             entity: sensor.grid_power
-          solar:
-            entity: sensor.pv1_power
-            secondary_info:
-              entity: sensor.pv2_power
           battery:
             entity: sensor.battery_power
             state_of_charge: sensor.battery_soc
@@ -94,25 +84,6 @@ views:
           - entity: sensor.daily_energy_sold
             name: Sold today
 
-      # ── Solar detail ─────────────────────────────────────────────────
-      - type: entities
-        title: Solar
-        icon: mdi:solar-panel-large
-        entities:
-          - entity: sensor.pv1_power
-            name: PV1 Power
-          - entity: sensor.pv1_voltage
-            name: PV1 Voltage
-          - entity: sensor.pv2_power
-            name: PV2 Power
-          - entity: sensor.pv2_voltage
-            name: PV2 Voltage
-          - type: divider
-          - entity: sensor.daily_pv_energy
-            name: Generated today
-          - entity: sensor.total_pv_energy
-            name: Total generated
-
       # ── Energy today ─────────────────────────────────────────────────
       - type: statistics-graph
         title: Today's Energy
@@ -122,8 +93,6 @@ views:
         stat_types:
           - sum
         entities:
-          - entity: sensor.daily_pv_energy
-            name: Solar
           - entity: sensor.battery_daily_charge
             name: Bat Charge
           - entity: sensor.battery_daily_discharge
