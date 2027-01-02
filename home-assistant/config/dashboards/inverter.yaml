@@ -1,0 +1,140 @@
+title: Inverter
+path: inverter
+icon: mdi:solar-power-variant
+
+views:
+  - title: Deye SUN-6K
+    path: deye
+    icon: mdi:solar-panel
+    cards:
+
+      # ── Status row ──────────────────────────────────────────────────
+      - type: horizontal-stack
+        cards:
+
+          - type: entity
+            entity: sensor.grid_voltage
+            name: Grid
+            icon: mdi:transmission-tower
+            state_color: true
+
+          - type: gauge
+            entity: sensor.battery_soc
+            name: Battery
+            min: 0
+            max: 100
+            needle: true
+            severity:
+              green: 50
+              yellow: 20
+              red: 0
+
+          - type: entity
+            entity: sensor.pv1_power
+            name: PV1
+            icon: mdi:solar-panel
+
+          - type: entity
+            entity: sensor.pv2_power
+            name: PV2
+            icon: mdi:solar-panel
+
+      # ── Power flow ───────────────────────────────────────────────────
+      - type: custom:power-flow-card-plus
+        # requires HACS: power-flow-card-plus
+        # fallback: use the entities card below if not installed
+        entities:
+          grid:
+            entity: sensor.grid_power
+          solar:
+            entity: sensor.pv1_power
+            secondary_info:
+              entity: sensor.pv2_power
+          battery:
+            entity: sensor.battery_power
+            state_of_charge: sensor.battery_soc
+          home:
+            entity: sensor.inverter_total_power
+
+      # ── Battery detail ───────────────────────────────────────────────
+      - type: entities
+        title: Battery
+        icon: mdi:battery-charging
+        entities:
+          - entity: sensor.battery_soc
+            name: State of Charge
+          - entity: sensor.battery_voltage
+            name: Voltage
+          - entity: sensor.battery_current
+            name: Current
+          - entity: sensor.battery_power
+            name: Power
+          - entity: sensor.battery_temperature
+            name: Temperature
+          - type: divider
+          - entity: sensor.battery_daily_charge
+            name: Charged today
+          - entity: sensor.battery_daily_discharge
+            name: Discharged today
+
+      # ── Grid detail ──────────────────────────────────────────────────
+      - type: entities
+        title: Grid
+        icon: mdi:transmission-tower
+        entities:
+          - entity: sensor.grid_voltage
+            name: Voltage
+          - entity: sensor.grid_frequency
+            name: Frequency
+          - entity: sensor.grid_power
+            name: Power (+ export / − import)
+          - type: divider
+          - entity: sensor.daily_energy_bought
+            name: Bought today
+          - entity: sensor.daily_energy_sold
+            name: Sold today
+
+      # ── Solar detail ─────────────────────────────────────────────────
+      - type: entities
+        title: Solar
+        icon: mdi:solar-panel-large
+        entities:
+          - entity: sensor.pv1_power
+            name: PV1 Power
+          - entity: sensor.pv1_voltage
+            name: PV1 Voltage
+          - entity: sensor.pv2_power
+            name: PV2 Power
+          - entity: sensor.pv2_voltage
+            name: PV2 Voltage
+          - type: divider
+          - entity: sensor.daily_pv_energy
+            name: Generated today
+          - entity: sensor.total_pv_energy
+            name: Total generated
+
+      # ── Energy today ─────────────────────────────────────────────────
+      - type: statistics-graph
+        title: Today's Energy
+        period:
+          calendar:
+            period: day
+        stat_types:
+          - sum
+        entities:
+          - entity: sensor.daily_pv_energy
+            name: Solar
+          - entity: sensor.battery_daily_charge
+            name: Bat Charge
+          - entity: sensor.battery_daily_discharge
+            name: Bat Discharge
+          - entity: sensor.daily_energy_bought
+            name: Grid Bought
+          - entity: sensor.daily_energy_sold
+            name: Grid Sold
+
+      # ── Inverter temp ────────────────────────────────────────────────
+      - type: entity
+        entity: sensor.inverter_temperature
+        name: Inverter Temperature
+        icon: mdi:thermometer
