@@ -5,9 +5,9 @@ automation:
       Immediately turns off all heaters when grid power is lost so the battery
       isn't drained by high-draw loads.
     trigger:
-      - platform: numeric_state
-        entity_id: sensor.grid_voltage
-        below: 10
+      - platform: state
+        entity_id: binary_sensor.grid_online
+        to: "off"
     action:
       - service: homeassistant.turn_off
         target:
@@ -24,18 +24,18 @@ automation:
       above 100 V) AND battery is fully charged (100%). Triggers on either event
       so it fires whether the grid returns first or the battery tops up first.
     trigger:
+      - platform: state
+        entity_id: binary_sensor.grid_online
+        to: "on"
       - platform: numeric_state
-        entity_id: sensor.grid_voltage
-        above: 100
-      - platform: numeric_state
-        entity_id: sensor.battery_soc
+        entity_id: sensor.deye_sun_6k_battery_soc
         above: 99
     condition:
+      - condition: state
+        entity_id: binary_sensor.grid_online
+        state: "on"
       - condition: numeric_state
-        entity_id: sensor.grid_voltage
-        above: 100
-      - condition: numeric_state
-        entity_id: sensor.battery_soc
+        entity_id: sensor.deye_sun_6k_battery_soc
         above: 99
     action:
       - service: homeassistant.turn_on

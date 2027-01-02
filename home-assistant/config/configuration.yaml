@@ -2,6 +2,16 @@
 # Loads default set of integrations. Do not remove.
 default_config:
 
+lovelace:
+  dashboards:
+    inverter-dashboard:
+      mode: yaml
+      filename: dashboards/inverter.yaml
+      title: Inverter
+      icon: mdi:solar-power-variant
+      show_in_sidebar: true
+      require_admin: false
+
 homeassistant:
   packages: !include_dir_named packages
 

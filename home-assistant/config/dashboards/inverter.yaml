@@ -1,0 +1,130 @@
+title: Inverter
+path: inverter
+icon: mdi:home-battery
+
+views:
+  - title: Deye SUN-6K
+    path: deye
+    icon: mdi:home-battery
+    cards:
+
+      # ── Status row ──────────────────────────────────────────────────
+      - type: horizontal-stack
+        cards:
+
+          - type: entity
+            entity: binary_sensor.grid_online
+            name: Grid
+            icon: mdi:transmission-tower
+            state_color: true
+
+          - type: gauge
+            entity: sensor.deye_sun_6k_battery_soc
+            name: Battery SOC
+            min: 0
+            max: 100
+            needle: true
+            severity:
+              green: 50
+              yellow: 20
+              red: 0
+
+          - type: entity
+            entity: sensor.deye_sun_6k_inverter_total_power
+            name: Load
+            icon: mdi:home-lightning-bolt
+
+      # ── Power flow ───────────────────────────────────────────────────
+      - type: glance
+        title: Power Flow
+        show_state: true
+        entities:
+          - entity: sensor.deye_sun_6k_grid_power
+            name: Grid
+          - entity: sensor.deye_sun_6k_battery_power
+            name: Battery
+          - entity: sensor.deye_sun_6k_inverter_total_power
+            name: Load
+
+      # ── Battery runtime ──────────────────────────────────────────────
+      - type: horizontal-stack
+        cards:
+
+          - type: gauge
+            entity: sensor.battery_runtime
+            name: Runtime Remaining
+            unit: h
+            min: 0
+            max: 12
+            needle: true
+            severity:
+              green: 4
+              yellow: 2
+              red: 0
+
+          - type: history-graph
+            title: Battery Power (24 h)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.deye_sun_6k_battery_power
+                name: Battery
+
+      # ── Battery detail ───────────────────────────────────────────────
+      - type: entities
+        title: Battery
+        icon: mdi:battery-charging
+        entities:
+          - entity: sensor.deye_sun_6k_battery_soc
+            name: State of Charge
+          - entity: sensor.deye_sun_6k_battery_voltage
+            name: Voltage
+          - entity: sensor.deye_sun_6k_battery_current
+            name: Current
+          - entity: sensor.deye_sun_6k_battery_power
+            name: Power
+          - entity: sensor.deye_sun_6k_battery_temperature
+            name: Temperature
+          - type: divider
+          - entity: sensor.deye_sun_6k_battery_daily_charge
+            name: Charged today
+          - entity: sensor.deye_sun_6k_battery_daily_discharge
+            name: Discharged today
+
+      # ── Grid detail ──────────────────────────────────────────────────
+      - type: entities
+        title: Grid
+        icon: mdi:transmission-tower
+        entities:
+          - entity: binary_sensor.grid_online
+            name: Status
+          - entity: sensor.deye_sun_6k_grid_voltage
+            name: Voltage
+          - entity: sensor.deye_sun_6k_grid_frequency
+            name: Frequency
+          - entity: sensor.deye_sun_6k_grid_power
+            name: Power (+ export / − import)
+          - type: divider
+          - entity: sensor.deye_sun_6k_daily_energy_bought
+            name: Bought today
+          - entity: sensor.deye_sun_6k_daily_energy_sold
+            name: Sold today
+
+      # ── Today's energy ───────────────────────────────────────────────
+      - type: entities
+        title: Today's Energy
+        icon: mdi:lightning-bolt
+        entities:
+          - entity: sensor.deye_sun_6k_battery_daily_charge
+            name: Battery charged
+          - entity: sensor.deye_sun_6k_battery_daily_discharge
+            name: Battery discharged
+          - entity: sensor.deye_sun_6k_daily_energy_bought
+            name: Grid bought
+          - entity: sensor.deye_sun_6k_daily_energy_sold
+            name: Grid sold
+
+      # ── Inverter temp ────────────────────────────────────────────────
+      - type: entity
+        entity: sensor.deye_sun_6k_inverter_temperature
+        name: Inverter Temperature
+        icon: mdi:thermometer
