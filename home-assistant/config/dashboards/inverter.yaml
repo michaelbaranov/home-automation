@@ -13,14 +13,14 @@ views:
         cards:
 
           - type: entity
-            entity: sensor.deye_sun_6k_grid_voltage
+            entity: binary_sensor.grid_online
             name: Grid
             icon: mdi:transmission-tower
             state_color: true
 
           - type: gauge
             entity: sensor.deye_sun_6k_battery_soc
-            name: Battery
+            name: Battery SOC
             min: 0
             max: 100
             needle: true
@@ -45,6 +45,29 @@ views:
             state_of_charge: sensor.deye_sun_6k_battery_soc
           home:
             entity: sensor.deye_sun_6k_inverter_total_power
+
+      # ── Battery runtime ──────────────────────────────────────────────
+      - type: horizontal-stack
+        cards:
+
+          - type: gauge
+            entity: sensor.battery_runtime
+            name: Runtime Remaining
+            unit: h
+            min: 0
+            max: 12
+            needle: true
+            severity:
+              green: 4
+              yellow: 2
+              red: 0
+
+          - type: history-graph
+            title: Battery Power (24 h)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.deye_sun_6k_battery_power
+                name: Battery
 
       # ── Battery detail ───────────────────────────────────────────────
       - type: entities
@@ -72,6 +95,8 @@ views:
         title: Grid
         icon: mdi:transmission-tower
         entities:
+          - entity: binary_sensor.grid_online
+            name: Status
           - entity: sensor.deye_sun_6k_grid_voltage
             name: Voltage
           - entity: sensor.deye_sun_6k_grid_frequency
@@ -84,23 +109,19 @@ views:
           - entity: sensor.deye_sun_6k_daily_energy_sold
             name: Sold today
 
-      # ── Energy today ─────────────────────────────────────────────────
-      - type: statistics-graph
+      # ── Today's energy ───────────────────────────────────────────────
+      - type: entities
         title: Today's Energy
-        period:
-          calendar:
-            period: day
-        stat_types:
-          - sum
+        icon: mdi:lightning-bolt
         entities:
           - entity: sensor.deye_sun_6k_battery_daily_charge
-            name: Bat Charge
+            name: Battery charged
           - entity: sensor.deye_sun_6k_battery_daily_discharge
-            name: Bat Discharge
+            name: Battery discharged
           - entity: sensor.deye_sun_6k_daily_energy_bought
-            name: Grid Bought
+            name: Grid bought
           - entity: sensor.deye_sun_6k_daily_energy_sold
-            name: Grid Sold
+            name: Grid sold
 
       # ── Inverter temp ────────────────────────────────────────────────
       - type: entity

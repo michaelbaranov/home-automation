@@ -1,0 +1,24 @@
+template:
+  - binary_sensor:
+      - name: "Grid Online"
+        unique_id: deye_6k_grid_online
+        # Grid is considered online when voltage is above 10 V
+        state: "{{ states('sensor.deye_sun_6k_grid_voltage') | float(0) > 10 }}"
+        device_class: power
+
+  - sensor:
+      - name: "Battery Runtime"
+        unique_id: deye_6k_battery_runtime
+        unit_of_measurement: "h"
+        state_class: measurement
+        # Usable capacity: 5.12 kWh (one module). Update if capacity changes.
+        state: >
+          {% set soc  = states('sensor.deye_sun_6k_battery_soc') | float(0) %}
+          {% set load = states('sensor.deye_sun_6k_inverter_total_power') | float(0) %}
+          {% set capacity_kwh = 5.12 %}
+          {% if load > 50 %}
+            {{ ((soc / 100.0) * capacity_kwh / (load / 1000.0)) | round(2) }}
+          {% else %}
+            0
+          {% endif %}
+        icon: mdi:battery-clock
