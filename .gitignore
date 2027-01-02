@@ -15,6 +15,7 @@ home-assistant/config/*
 !home-assistant/config/scripts.yaml
 !home-assistant/config/scenes.yaml
 !home-assistant/config/deye_mqtt.yaml
+!home-assistant/config/packages/
 **/*.db
 **/*.db-shm
 **/*.db-wal
